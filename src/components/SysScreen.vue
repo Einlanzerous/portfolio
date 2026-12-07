@@ -5,8 +5,9 @@
 // -1 = from the left, 0 = crossfade). The iframe is inert unless `interactive`
 // (the Archify tab wants pan/zoom). `cover` fits the target's width and crops
 // the rest (a screen); `contain` fits both axes and letterboxes in `bg` (a map
-// whose bottom row must stay visible); `whole` is `cover` for pages but never
-// crops an image, whose right edge often carries content.
+// whose bottom row must stay visible); `whole` is `cover` for pages and fits an
+// image to the width: its sides are never cut (the right edge often carries
+// content) and a box wider than the image crops the bottom instead.
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(defineProps<{
@@ -52,7 +53,7 @@ function make(src: string, t: number, key: string, eager = false): Layer {
     const contain = L.fit === 'contain'
     Object.assign(el.style, {
       backgroundImage: `url("${src}")`, backgroundRepeat: 'no-repeat',
-      backgroundSize: L.fit === 'cover' ? 'cover' : 'contain',
+      backgroundSize: L.fit === 'whole' ? '100% auto' : L.fit,
       backgroundPosition: contain ? 'center' : L.fit === 'whole' ? 'top center' : 'top left',
       backgroundOrigin: 'content-box', padding: contain ? '14px' : '0', backgroundColor: contain ? props.bg : 'transparent',
     })
