@@ -124,7 +124,7 @@ export const systems: System[] = [
   {
     name: 'Commonplace', group: 'Self-hosted', h: 162, c: 0.08, img: 'systems/thumbs/commonplace.webp',
     tag: 'Recipes that remember where they came from',
-    blurb: 'A household cookbook, filled from a link, by hand or by an agent. Each new recipe keeps who added it and where it came from.',
+    blurb: 'A household cookbook, filled from a link, by hand or by an agent. Each recipe is filed under its cook, and the form asks where it came from.',
     lang: 'JavaScript · Vue 3 · Express · Postgres', surfaces: 'Web app · REST API · MCP server', design: 'Fir green on cream, book serif',
     features: [
       { title: 'The collection', line: 'A featured dish, tag filters with counts and a recently added grid.', screen: { src: 'systems/commonplace/library.webp' },
