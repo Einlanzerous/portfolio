@@ -5,7 +5,8 @@
 // -1 = from the left, 0 = crossfade). The iframe is inert unless `interactive`
 // (the Archify tab wants pan/zoom). `cover` fits the target's width and crops
 // the rest (a screen); `contain` fits both axes and letterboxes in `bg` (a map
-// whose bottom row must stay visible).
+// whose bottom row must stay visible); `whole` is `cover` for pages but never
+// crops an image, whose right edge often carries content.
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(defineProps<{
@@ -13,7 +14,7 @@ const props = withDefaults(defineProps<{
   target?: number
   at?: string
   dir?: number
-  fit?: 'cover' | 'contain'
+  fit?: 'cover' | 'contain' | 'whole'
   bg?: string
   preload?: string
   interactive?: boolean
@@ -29,7 +30,7 @@ const EASE_FULL = 'transform .5s cubic-bezier(.2,.7,.2,1), opacity .35s'
 // Read per transition so an OS change mid-session applies; `none` makes screens swap, not slide.
 const easing = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : EASE_FULL
 
-interface Layer { el: HTMLDivElement; t: number; at: string; fit: 'cover' | 'contain'; img: boolean; ready: boolean; ifr?: HTMLIFrameElement; hideT?: number }
+interface Layer { el: HTMLDivElement; t: number; at: string; fit: 'cover' | 'contain' | 'whole'; img: boolean; ready: boolean; ifr?: HTMLIFrameElement; hideT?: number }
 
 const host = ref<HTMLDivElement | null>(null)
 const layers: Record<string, Layer> = {}
@@ -51,7 +52,8 @@ function make(src: string, t: number, key: string, eager = false): Layer {
     const contain = L.fit === 'contain'
     Object.assign(el.style, {
       backgroundImage: `url("${src}")`, backgroundRepeat: 'no-repeat',
-      backgroundSize: contain ? 'contain' : 'cover', backgroundPosition: contain ? 'center' : 'top left',
+      backgroundSize: L.fit === 'cover' ? 'cover' : 'contain',
+      backgroundPosition: contain ? 'center' : L.fit === 'whole' ? 'top center' : 'top left',
       backgroundOrigin: 'content-box', padding: contain ? '14px' : '0', backgroundColor: contain ? props.bg : 'transparent',
     })
     L.ready = true

@@ -20,6 +20,8 @@ const emit = defineEmits<{ toggleRotation: []; close: []; showFeat: []; showArch
 const pad = (n: number) => String(n).padStart(2, '0')
 
 const cur = computed(() => props.feats[props.slide]!)
+// Names wrap at spaces, so only the longest word can overflow the side column.
+const nameChars = computed(() => Math.max(...props.d.name.split(' ').map(w => w.length)))
 const idx = computed(() => props.arch ? 'ARCHIFY' : `${pad(props.slide + 1)} / ${pad(props.feats.length)}`)
 const label = computed(() => props.arch
   ? `Archify · ${props.d.name}${props.archSrc ? '' : ' · coming soon'}`
@@ -53,7 +55,7 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
     <div class="side">
       <button type="button" class="back" @click="emit('close')">← Overview</button>
       <div class="serial"><span class="sq" :style="{ background: d.acc }"></span>{{ d.serial }} · {{ d.group }}</div>
-      <div class="name">{{ d.name }}</div>
+      <div class="name" :style="{ '--chars': nameChars }">{{ d.name }}</div>
       <div class="tag">{{ d.tag }}</div>
       <div class="blurb">{{ d.blurb }}</div>
       <div class="seg">
@@ -76,7 +78,7 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
       <div class="stage" :style="{ background: stageBg }" @touchstart.passive="emit('touchStart', $event)" @touchend.passive="emit('touchEnd', $event)">
         <div class="label">{{ label }}</div>
         <div class="shot">
-          <SysScreen ref="shot" :src="src" :target="target" :at="arch ? '' : (screen?.at ?? '')" :dir="dir" :fit="arch ? 'contain' : 'cover'" :bg="archBg" :preload="arch ? '' : preload" :interactive="arch" :title="arch ? `${d.name} architecture map` : `${d.name} screen`" />
+          <SysScreen ref="shot" :src="src" :target="target" :at="arch ? '' : (screen?.at ?? '')" :dir="dir" :fit="arch ? 'contain' : 'whole'" :bg="archBg" :preload="arch ? '' : preload" :interactive="arch" :title="arch ? `${d.name} architecture map` : `${d.name} screen`" />
         </div>
         <div v-if="arch && archSrc" class="zoom">
           <button type="button" aria-label="Zoom out" @click="zoom('zoomOut')">−</button>
@@ -109,11 +111,12 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
 
 <style scoped>
 .dossier { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 16px clamp(24px, 3vw, 44px); height: 716px; padding: 8px clamp(20px, 4vw, 56px) 0; }
-.side { min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding-bottom: 20px; mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); }
+.side { container-type: inline-size; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding-bottom: 20px; mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); }
 .back { align-self: flex-start; padding: 0; border: none; background: none; color: var(--mut); font: 500 12px 'Geist Mono'; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .serial { margin-top: 20px; display: flex; align-items: center; gap: 10px; font: 500 12px 'Geist Mono'; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
 .sq { width: 10px; height: 10px; }
-.name { margin-top: 10px; font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; letter-spacing: -.04em; }
+/* 0.58em is a little over this face's average glyph advance at this weight and tracking. */
+.name { margin-top: 10px; font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; font-size: min(clamp(44px, 4.6vw, 66px), calc(100cqi / (var(--chars) * 0.58))); letter-spacing: -.04em; }
 .tag { margin-top: 12px; font: 600 19px/1.3 'Bricolage Grotesque'; }
 .blurb { margin-top: 10px; font: 400 15px/1.55 'Geist'; color: var(--mut); text-wrap: pretty; }
 .seg { margin-top: 20px; display: flex; gap: 3px; padding: 3px; border-radius: 4px; background: var(--chip); }
