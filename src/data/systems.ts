@@ -186,7 +186,6 @@ export const systems: System[] = [
       { title: 'Station explorer', line: 'A filterable station list per line, each with a seven-day ridership sparkline.', screen: { src: 'systems/cta-watch/stations.webp' } },
     ],
   },
-  { name: 'Centrifuge', group: 'Small service', h: 330, tag: 'Newsletter curator', pending: true },
 ]
 
 export function slugOf(name: string): string {
