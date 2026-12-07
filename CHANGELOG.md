@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.8.0](https://github.com/Einlanzerous/portfolio/compare/portfolio-v0.7.2...portfolio-v0.8.0) (2026-12-07)
+
+
+### Features
+
+* **slice:** Catenary (FOLIO-17) ([#52](https://github.com/Einlanzerous/portfolio/issues/52)) ([9b9d8e4](https://github.com/Einlanzerous/portfolio/commit/9b9d8e4cfa2677228aa87f0c3b484ea7084c7987))
+* **slice:** Chronicle (FOLIO-18) ([#51](https://github.com/Einlanzerous/portfolio/issues/51)) ([cdf695e](https://github.com/Einlanzerous/portfolio/commit/cdf695e888e5cf4a2a0f21cc0ba2dfc080899348))
+* **slice:** Commonplace (FOLIO-40) ([#49](https://github.com/Einlanzerous/portfolio/issues/49)) ([dfa4e03](https://github.com/Einlanzerous/portfolio/commit/dfa4e03366c8ee6ae8256ee3e07bd5e70bf6e4e3))
+* **slice:** Genzo (FOLIO-41) ([#48](https://github.com/Einlanzerous/portfolio/issues/48)) ([20f2c79](https://github.com/Einlanzerous/portfolio/commit/20f2c79f50654bd0e1ffa2097af66a770bb7d329))
+* **slice:** Plimsoll (FOLIO-42) ([#50](https://github.com/Einlanzerous/portfolio/issues/50)) ([495dae4](https://github.com/Einlanzerous/portfolio/commit/495dae4d68cb3e04a2c17cc4c4c4744a19365ce2))
+* **slice:** Satlink (FOLIO-43) ([#47](https://github.com/Einlanzerous/portfolio/issues/47)) ([e472868](https://github.com/Einlanzerous/portfolio/commit/e4728687ebb2b40fe703aeffe08e285b96f5f01a))
+
+
+### Bug Fixes
+
+* **slice:** take Centrifuge off the portfolio for now (FOLIO-44) ([#46](https://github.com/Einlanzerous/portfolio/issues/46)) ([f8dc014](https://github.com/Einlanzerous/portfolio/commit/f8dc01410092bbc6376f6d48f297e573d489c672))
+* **web:** keep long dossier names and screenshot edges in view (FOLIO-47, FOLIO-48) ([#53](https://github.com/Einlanzerous/portfolio/issues/53)) ([4c48e48](https://github.com/Einlanzerous/portfolio/commit/4c48e4893c8e281a7ea0d552f1ec8849746c54c6))
+
 ## [0.7.2](https://github.com/Einlanzerous/portfolio/compare/portfolio-v0.7.1...portfolio-v0.7.2) (2026-11-23)
 
 
