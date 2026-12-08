@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.1](https://github.com/Einlanzerous/portfolio/compare/portfolio-v0.8.0...portfolio-v0.8.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **slice:** Lyceum refresh (FOLIO-39) ([#56](https://github.com/Einlanzerous/portfolio/issues/56)) ([bd73c1f](https://github.com/Einlanzerous/portfolio/commit/bd73c1fe697b8bf41a3c2a34cfe1141bc6385504))
+* **web:** fill the dossier stage width with image screens (FOLIO-53) ([#55](https://github.com/Einlanzerous/portfolio/issues/55)) ([2ade246](https://github.com/Einlanzerous/portfolio/commit/2ade246607a1afbb9222d17f6dcee5ff64a7f32e))
+
 ## [0.8.0](https://github.com/Einlanzerous/portfolio/compare/portfolio-v0.7.2...portfolio-v0.8.0) (2026-12-07)
 
 
