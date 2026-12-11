@@ -53,8 +53,8 @@ function pip(e: Event, i: number) { e.stopPropagation(); emit('go', i) }
       </div>
       <button type="button" class="pp" :aria-label="paused ? 'Play slideshow' : 'Pause slideshow'" @click="emit('toggleRotation')">{{ paused ? '▶ Play' : '❚❚ Pause' }}</button>
     </div>
-    <div class="nameRow">
-      <div class="bigName" :style="{ fontSize: hero.nameSize }">{{ hero.name }}</div>
+    <div class="nameRow" :style="{ '--chars': hero.name.length, '--n': (hero.repo ? 1 : 0) + (hero.site ? 1 : 0) }">
+      <div class="bigName" :style="{ '--cap': hero.nameSize }">{{ hero.name }}</div>
       <SystemLinks :name="hero.name" :slug="hero.slug" :repo="hero.repo" :site="hero.site" variant="hero" />
     </div>
   </div>
@@ -85,8 +85,13 @@ function pip(e: Event, i: number) { e.stopPropagation(); emit('go', i) }
 .dots button { height: 6px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: width .3s, background .3s; }
 .nameRow { position: relative; z-index: 2; flex: none; min-height: min(226px, 15.7vw); display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 10px 20px;
   /* Stop short of the wedge's bottom corner (~58% of the width; this is the border box, so the content ends a little short) so a long name wraps its links underneath rather than running them onto the dark screen. */
-  max-width: 60%; pointer-events: none; padding: 0 clamp(16px, 3.4vw, 48px) 8px; overflow: hidden; }
-.bigName { font-family: 'Bricolage Grotesque'; font-weight: 800; line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
+  max-width: 60%; pointer-events: none; padding: 0 clamp(16px, 3.4vw, 48px) 8px; overflow: hidden;
+  container-type: inline-size; --s: clamp(40px, 4.4vw, 64px);
+  /* Room the links take: each icon plus its 14px gap, and the 20px before them. */
+  --links: calc(var(--n) * (var(--s) + 14px) + min(var(--n), 1) * 20px); }
+/* The name shrinks to leave room for its links on one row; 0.5em per character is a little over this face's
+   average advance at this weight and tracking. Wrapping only happens below the 36px floor. */
+.bigName { font-family: 'Bricolage Grotesque'; font-weight: 800; line-height: 1; letter-spacing: -.05em; white-space: nowrap; font-size: min(var(--cap), max(36px, calc((100cqi - var(--links)) / (var(--chars) * 0.5)))); }
 
 @media (max-width: 900px) {
   .hero { height: auto; }
@@ -98,7 +103,7 @@ function pip(e: Event, i: number) { e.stopPropagation(); emit('go', i) }
   .explore { right: 12px; top: 12px; }
   .grow { min-height: 24px; }
   .nameRow { min-height: 0; padding-top: 16px; max-width: none; }
-  .bigName { font-size: clamp(44px, 14vw, 96px) !important; }
+  .bigName { --cap: clamp(44px, 14vw, 96px) !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero, .wedge, .dots button { transition: none; }

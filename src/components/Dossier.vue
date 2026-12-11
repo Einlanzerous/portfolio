@@ -21,8 +21,7 @@ const emit = defineEmits<{ toggleRotation: []; close: []; showFeat: []; showArch
 const pad = (n: number) => String(n).padStart(2, '0')
 
 const cur = computed(() => props.feats[props.slide]!)
-// Names wrap at spaces, so only the longest word can overflow the side column.
-const nameChars = computed(() => Math.max(...props.d.name.split(' ').map(w => w.length)))
+const linkCount = computed(() => (props.d.repo ? 1 : 0) + (props.d.site ? 1 : 0))
 const idx = computed(() => props.arch ? 'ARCHIFY' : `${pad(props.slide + 1)} / ${pad(props.feats.length)}`)
 const label = computed(() => props.arch
   ? `Archify · ${props.d.name}${props.archSrc ? '' : ' · coming soon'}`
@@ -57,7 +56,7 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
       <button type="button" class="back" @click="emit('close')">← Overview</button>
       <div class="serial"><span class="sq" :style="{ background: d.acc }"></span>{{ d.serial }} · {{ d.group }}</div>
       <div class="nameRow">
-        <div class="name" :style="{ '--chars': nameChars }">{{ d.name }}</div>
+        <div class="name" :style="{ '--chars': d.name.length, '--n': linkCount }">{{ d.name }}</div>
         <SystemLinks :name="d.name" :slug="d.slug" :repo="d.repo" :site="d.site" variant="dossier" :dark="dark" />
       </div>
       <div class="tag">{{ d.tag }}</div>
@@ -119,9 +118,10 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
 .back { align-self: flex-start; padding: 0; border: none; background: none; color: var(--mut); font: 500 12px 'Geist Mono'; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .serial { margin-top: 20px; display: flex; align-items: center; gap: 10px; font: 500 12px 'Geist Mono'; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
 .sq { width: 10px; height: 10px; }
-/* 0.58em is a little over this face's average glyph advance at this weight and tracking. */
+/* The name shrinks to share the column with its links; 0.58em per character is a little over this face's average
+   glyph advance at this weight and tracking. It wraps at a space only below the 30px floor. */
 .nameRow { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.name { font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; font-size: min(clamp(44px, 4.6vw, 66px), calc(100cqi / (var(--chars) * 0.58))); letter-spacing: -.04em; }
+.name { font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; font-size: min(clamp(44px, 4.6vw, 66px), max(30px, calc((100cqi - var(--n) * 54px) / (var(--chars) * 0.58)))); letter-spacing: -.04em; }
 .tag { margin-top: 12px; font: 600 19px/1.3 'Bricolage Grotesque'; }
 .blurb { margin-top: 10px; font: 400 15px/1.55 'Geist'; color: var(--mut); text-wrap: pretty; }
 .seg { margin-top: 20px; display: flex; gap: 3px; padding: 3px; border-radius: 4px; background: var(--chip); }
