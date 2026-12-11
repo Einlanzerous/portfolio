@@ -28,10 +28,21 @@ login.
   Shrinks to empty as slices land.
 - `src/site.ts` — owner, role, the GitHub and LinkedIn links, and the optional URLs (about, résumé, SSO).
   A nav item with a `null` URL is not rendered.
+- `src/data/posts/<slug>.ts` — **Dispatches: one module per post**, typed by
+  `post-types.ts`, with its media under `posts/media/` and imported by the
+  module. `src/data/posts.ts` is the index (newest first). `status: 'draft'`
+  shows under `bun run dev` only: `draft-posts.ts`, run by `vite.config.ts`,
+  empties a draft's module in a build, so its text and media are not in
+  `dist/`. Publishing is that one field and a release.
+- `src/route.ts` — which view this page load is: Work, the Dispatches index,
+  or a post. Posts live at `/dispatches/<slug>`, and at `/<slug>` on a
+  `dispatches.` hostname (`site.dispatchesOrigin`, null until the Cloudflare
+  custom domain exists). Views are joined by plain links, not a router.
 - `src/composables/useStage.ts` — all page state: selection, slide, open /
   arch, theme, filter, rotation, keyboard, touch, hash.
 - `src/components/` — `AppHeader`, `HeroStage`, `Dossier`, `SystemsRail`,
-  `AppFooter`, `SysScreen` (an HTML design page's Nth `.sy` app shell, or an
+  `AppFooter`, `DispatchIndex`, `DispatchPost` (the post reader and its block
+  types), `RichText` (a post's three inline marks), `SysScreen` (an HTML design page's Nth `.sy` app shell, or an
   image, scaled into a box).
 - `public/systems/<slug>/` — the screens: real design pages plus their CSS,
   or ≥ 1600px screenshots; `archify.html` is the rendered architecture map.
@@ -64,9 +75,11 @@ rotation has a visible pause/play button (WCAG 2.2.2).
 1. **Screens are public.** Every file under `public/systems/` is served to
    anyone. Scrub hostnames, emails, tokens, real user content before it is
    committed; a design frame with placeholder data is the preferred source.
-2. **`systems.ts` is the only place content lives.** No copy in components,
-   no second list of systems anywhere (the filters derive their counts from
-   it).
+2. **Content lives in data files only.** Systems in `systems.ts`, posts in
+   `src/data/posts/`. No copy in components, no second list of systems or
+   posts anywhere (the filters derive their counts from `systems.ts`; the
+   Dispatches nav item and the "Latest dispatch" strip exist only when the
+   build carries a post).
 3. **No dead links on the page.** Nav items and the SSO pill render only
    when there is something behind them. Design pages are shown only inside
    the stage — there is deliberately no "open the full design" link; the
@@ -122,9 +135,20 @@ The dossier's **Archify HLA** tab frames `public/systems/<slug>/archify.html`.
   Fonts). **Re-verify all of this when construct-server bumps the vendored
   version.**
 
+## Dispatches
+
+- **The repo is public, so a draft is public on GitHub** even though the site
+  leaves it out. Commit a draft only when the owner is content with that.
+- **A post's media is as public as a screen** (invariant 1) once published:
+  look at every image and every frame of a recording first.
+- A post's prose is the owner's. Do not rewrite it while porting; note what
+  was left out and why in the PR.
+- No view count is drawn yet: where the number comes from is FOLIO-51.
+
 ## Testing
 
-`bun run test` runs the data-file guard (`src/data/systems.test.ts`). There
+`bun run test` runs the data-file guards (`src/data/systems.test.ts`,
+`src/data/posts.test.ts`). There
 is no browser test; the verify checklist in the slice skill is the manual
 pass: light and dark, every screen scales to its app shell, swipe and
 arrows step, long names stay clear of the hero wedge.

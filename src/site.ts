@@ -4,6 +4,14 @@ export const site = {
   org: 'Zero Gravity Industries',
   githubUrl: 'https://github.com/Einlanzerous' as string | null,
   linkedinUrl: 'https://www.linkedin.com/in/ashley-dodson-ba3bb230/' as string | null,
+  /** Where the Work page lives; the Dispatches host links back to it. */
+  portfolioOrigin: 'https://portfolio.zerogravity.industries',
+  /**
+   * The posts' own hostname. Null until the Cloudflare custom domain exists:
+   * posts are then served at /dispatches/<slug> on whatever host this is.
+   * Set, the Work page links across to it and posts live at <origin>/<slug>.
+   */
+  dispatchesOrigin: null as string | null,
   aboutUrl: null as string | null,
   resumeUrl: null as string | null,
   ssoUrl: null as string | null,

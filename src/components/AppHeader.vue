@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { site } from '../site'
 import type { Theme } from '../composables/useStage'
+import { posts } from '../data/posts'
+import { indexHref, workHref } from '../route'
 
-defineProps<{ theme: Theme }>()
+defineProps<{ theme: Theme; reading: boolean }>()
 const emit = defineEmits<{ cycleTheme: [] }>()
 // The label names the current theme and what the next press does; the glyph alone is not a name.
 const labels: Record<Theme, string> = {
@@ -19,7 +21,8 @@ const labels: Record<Theme, string> = {
       <span class="role">{{ site.role }}</span>
     </div>
     <nav class="nav">
-      <a href="#work" class="on">Work</a>
+      <a :href="reading ? workHref() : '#work'" :class="{ on: !reading }" :aria-current="reading ? undefined : 'page'">Work</a>
+      <a v-if="posts.length" :href="indexHref()" :class="{ on: reading }" :aria-current="reading ? 'page' : undefined">Dispatches</a>
       <a v-if="site.aboutUrl" :href="site.aboutUrl">About</a>
       <a v-if="site.resumeUrl" :href="site.resumeUrl" target="_blank" rel="noopener">Résumé ↗</a>
     </nav>
@@ -47,7 +50,8 @@ const labels: Record<Theme, string> = {
 .name { font: 800 23px/1 'Bricolage Grotesque'; letter-spacing: -.02em; }
 .role { font: 500 13px 'Geist'; color: var(--mut); }
 .nav { display: flex; gap: 24px; font: 500 14px 'Geist'; color: var(--mut); }
-.nav .on { color: var(--fg); border-bottom: 2px solid var(--acc); padding-bottom: 3px; }
+.nav a { padding-bottom: 3px; border-bottom: 2px solid transparent; }
+.nav .on { color: var(--fg); border-bottom-color: var(--acc); }
 .sp { flex: 1; }
 .ctl { display: flex; align-items: center; gap: 8px; }
 .ico { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: var(--fg); }

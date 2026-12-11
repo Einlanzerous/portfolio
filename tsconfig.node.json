@@ -11,7 +11,8 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vite/client"]
   },
   "include": ["vite.config.ts", "vitest.config.ts", "scripts/**/*.ts", "src/**/*.test.ts", "src/data/**/*.ts", "src/site.ts"]
 }
