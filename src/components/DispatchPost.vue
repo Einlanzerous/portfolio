@@ -5,8 +5,11 @@ import { slugify } from '../data/posts'
 import { systems, slugOf } from '../data/systems'
 import { indexHref, workHref } from '../route'
 import RichText from './RichText.vue'
+import { countView, usePostViews } from '../composables/usePostViews'
 
 const props = defineProps<{ post: Post; dark: boolean }>()
+
+const views = usePostViews()
 
 const tone = (t: Tone | undefined) => !t || t === 'fg' ? 'var(--fg)' : `var(--c-${t})`
 const titleParts = computed(() => props.post.parts ?? [[props.post.title] as [string]])
@@ -36,6 +39,7 @@ const motion = ref(false)
 let rm: MediaQueryList | null = null
 const onRm = (e: MediaQueryListEvent) => { motion.value = !e.matches }
 onMounted(() => {
+  countView(props.post)
   rm = window.matchMedia('(prefers-reduced-motion: reduce)')
   motion.value = !rm.matches
   rm.addEventListener('change', onRm)
@@ -60,7 +64,7 @@ function copyLink(anchor: string) {
     <a class="back" :href="indexHref()">← All dispatches</a>
     <article>
       <div v-if="post.status === 'draft'" class="status"><span class="chip">Draft · left out of the production build</span></div>
-      <div class="meta"><span class="sq"></span><span>{{ post.meta }}</span></div>
+      <div class="meta"><span class="sq"></span><span>{{ post.meta }}</span><template v-if="views(post)"><span class="sq red"></span><span>{{ views(post) }}</span></template></div>
       <h1><span v-for="(p, i) in titleParts" :key="i" :style="{ color: p[1] ? tone(p[1]) : undefined }">{{ p[0] }}</span></h1>
       <p class="dek">{{ post.dek }}</p>
 
@@ -165,6 +169,7 @@ function copyLink(anchor: string) {
 .chip { padding: 3px 9px; border-radius: 5px; border: 1px solid var(--c-red); color: var(--c-red); font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
 .meta { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 500 12.5px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--mut); }
 .sq { width: 9px; height: 9px; border-radius: 2px; background: var(--c-blue); }
+.sq.red { background: var(--c-red); }
 h1 { margin: 24px 0 0; font: 800 clamp(48px, 8.4vw, 112px)/.93 'Hanken Grotesk', sans-serif; letter-spacing: -.045em; text-wrap: balance; }
 .dek { margin: 30px 0 0; max-width: 760px; font: 500 clamp(20px, 2.2vw, 25px)/1.42 'Hanken Grotesk', sans-serif; color: var(--mut); text-wrap: pretty; }
 

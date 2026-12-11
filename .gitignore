@@ -6,3 +6,5 @@ dist/
 *.log
 # Agent worktrees are local scratch checkouts, never content.
 .claude/worktrees/
+# Written by scripts/emit-published-slugs.ts on every build, typecheck and Worker test.
+worker/published-slugs.generated.ts

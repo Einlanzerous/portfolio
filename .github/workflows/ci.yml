@@ -1,7 +1,8 @@
 name: ci
 
-# Typecheck, test, build. No backend, no database, no browser — the data-file
-# guard test is the one thing that can go red here besides types. This repo
+# Typecheck, test, build. No database, no browser — the data-file guard tests
+# and the view-count Worker's tests (run locally in workerd) are what can go
+# red here besides types. This repo
 # is PUBLIC, so `ubuntu-latest` minutes are unmetered; nothing here needs a
 # self-hosted runner.
 

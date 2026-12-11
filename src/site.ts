@@ -12,6 +12,8 @@ export const site = {
    * Set, the Work page links across to it and posts live at <origin>/<slug>.
    */
   dispatchesOrigin: null as string | null,
+  /** A post's view count is drawn once it reaches this; below it the meta line carries no number. */
+  viewsThreshold: 25,
   aboutUrl: null as string | null,
   resumeUrl: null as string | null,
   ssoUrl: null as string | null,
