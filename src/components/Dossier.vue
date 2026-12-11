@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import SysScreen from './SysScreen.vue'
+import SystemLinks from './SystemLinks.vue'
 import type { Projected } from '../composables/useStage'
 import type { Feature, Screen } from '../data/types'
 
@@ -55,7 +56,10 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
     <div class="side">
       <button type="button" class="back" @click="emit('close')">← Overview</button>
       <div class="serial"><span class="sq" :style="{ background: d.acc }"></span>{{ d.serial }} · {{ d.group }}</div>
-      <div class="name" :style="{ '--chars': nameChars }">{{ d.name }}</div>
+      <div class="nameRow">
+        <div class="name" :style="{ '--chars': nameChars }">{{ d.name }}</div>
+        <SystemLinks :name="d.name" :slug="d.slug" :repo="d.repo" :site="d.site" variant="dossier" :dark="dark" />
+      </div>
       <div class="tag">{{ d.tag }}</div>
       <div class="blurb">{{ d.blurb }}</div>
       <div class="seg">
@@ -116,7 +120,8 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
 .serial { margin-top: 20px; display: flex; align-items: center; gap: 10px; font: 500 12px 'Geist Mono'; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
 .sq { width: 10px; height: 10px; }
 /* 0.58em is a little over this face's average glyph advance at this weight and tracking. */
-.name { margin-top: 10px; font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; font-size: min(clamp(44px, 4.6vw, 66px), calc(100cqi / (var(--chars) * 0.58))); letter-spacing: -.04em; }
+.nameRow { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.name { font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; font-size: min(clamp(44px, 4.6vw, 66px), calc(100cqi / (var(--chars) * 0.58))); letter-spacing: -.04em; }
 .tag { margin-top: 12px; font: 600 19px/1.3 'Bricolage Grotesque'; }
 .blurb { margin-top: 10px; font: 400 15px/1.55 'Geist'; color: var(--mut); text-wrap: pretty; }
 .seg { margin-top: 20px; display: flex; gap: 3px; padding: 3px; border-radius: 4px; background: var(--chip); }

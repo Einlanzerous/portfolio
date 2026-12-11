@@ -30,7 +30,7 @@ export const systems: System[] = [
     ],
   },
   {
-    name: 'Drydock', group: 'Platform', h: 245, img: 'systems/thumbs/drydock.webp',
+    name: 'Drydock', repo: 'https://github.com/Einlanzerous/drydock', group: 'Platform', h: 245, img: 'systems/thumbs/drydock.webp',
     arch: 'systems/drydock/archify.html',
     tag: 'Agents run unattended; you answer the gates',
     blurb: 'A per-host daemon owns every agent\'s terminal; a web desk and a run rail let you watch, approve and step in. The daemon, not the browser, holds the session, so closing the tab costs nothing.',
@@ -48,7 +48,7 @@ export const systems: System[] = [
     ],
   },
   {
-    name: 'Signet', group: 'Platform', h: 295,
+    name: 'Signet', repo: 'https://github.com/Einlanzerous/signet', group: 'Platform', h: 295,
     arch: 'systems/signet/archify.html',
     tag: 'The credential vault for Zero Gravity Industries',
     blurb: 'A credential vault daemon behind the ZGI services, with an admin console in the Switchyard theme.',
@@ -62,7 +62,7 @@ export const systems: System[] = [
         explainer: 'Each secret carries its fan-out: which GitHub Actions secrets and env files hold which version, whether they are in sync, and a drift that was re-sealed on the last reconcile. Below it sits an append-only, hash-linked audit chain of rotations, so a credential can show its own history without ever showing its value.' },
     ],
   },
-  { name: 'Construct Server', group: 'Platform', h: 180, pending: true },
+  { name: 'Construct Server', repo: 'https://github.com/Einlanzerous/construct-server', group: 'Platform', h: 180, pending: true },
   {
     name: 'Satlink', group: 'Platform', h: 266, img: 'systems/thumbs/satlink.webp',
     tag: 'A missing reading never looks healthy',
@@ -85,7 +85,7 @@ export const systems: System[] = [
     ],
   },
   {
-    name: 'Argosy', group: 'Self-hosted', h: 78, img: 'systems/thumbs/argosy.webp',
+    name: 'Argosy', repo: 'https://github.com/Einlanzerous/argosy', group: 'Self-hosted', h: 78, img: 'systems/thumbs/argosy.webp',
     arch: 'systems/argosy/archify.html',
     tag: 'Your library, every screen in sync',
     blurb: 'Owned media on your own hardware. Start a film on the train, finish it on the big screen — the whole fleet stays on the same frame.',
@@ -128,7 +128,7 @@ export const systems: System[] = [
     ],
   },
   {
-    name: 'Placard', group: 'Small service', h: 128,
+    name: 'Placard', repo: 'https://github.com/Einlanzerous/placard', site: 'https://placard.zerogravity.industries', group: 'Small service', h: 128,
     arch: 'systems/placard/archify.html',
     tag: 'A branding microserver',
     blurb: 'Logos and icons for every ZGI service, served from one place.',
@@ -165,7 +165,7 @@ export const systems: System[] = [
     ],
   },
   {
-    name: 'Lyceum', group: 'Self-hosted', h: 74, c: 0.11, img: 'systems/thumbs/lyceum.webp',
+    name: 'Lyceum', repo: 'https://github.com/Einlanzerous/lyceum', group: 'Self-hosted', h: 74, c: 0.11, img: 'systems/thumbs/lyceum.webp',
     arch: 'systems/lyceum/archify.html',
     tag: 'A quiet place to read',
     blurb: 'A self-hosted, DRM-free ebook library and reader that keeps your place across every device. One server feeds the browser, a Windows shell and an Android app that rearranges itself on a foldable.',
@@ -210,7 +210,7 @@ export const systems: System[] = [
   },
   { name: 'Project Eidolon', group: 'Experiment', h: 265, tag: 'AgentOS', pending: true },
   {
-    name: 'Catenary', group: 'Self-hosted', h: 98, c: 0.19, img: 'systems/thumbs/catenary.webp',
+    name: 'Catenary', repo: 'https://github.com/Einlanzerous/catenary', group: 'Self-hosted', h: 98, c: 0.19, img: 'systems/thumbs/catenary.webp',
     arch: 'systems/catenary/archify.html',
     tag: 'One live conductor',
     blurb: 'Self-hosted chat for a small trusted group, on web and Android. Underneath it is an append-only log with a sync protocol: the server orders every message, and a client asks for everything after the last one it holds.',
@@ -231,7 +231,7 @@ export const systems: System[] = [
     ],
   },
   {
-    name: 'Chronicle', group: 'Self-hosted', h: 86, c: 0.02, img: 'systems/thumbs/chronicle.webp',
+    name: 'Chronicle', repo: 'https://github.com/Einlanzerous/chronicle', group: 'Self-hosted', h: 86, c: 0.02, img: 'systems/thumbs/chronicle.webp',
     arch: 'systems/chronicle/archify.html',
     tag: 'Writing, with a voice in it',
     blurb: 'A self-hosted notes and discussion wiki fed by voice memos, transcribed on local hardware. A local model proposes whether each one is a note, a ticket or a discussion, and nothing is filed without a person confirming it.',
@@ -252,7 +252,7 @@ export const systems: System[] = [
     ],
   },
   {
-    name: 'CTA Watch', group: 'Small service', h: 15,
+    name: 'CTA Watch', repo: 'https://github.com/Einlanzerous/cta-watch', site: 'https://cta-watch.einlanzerous.workers.dev', group: 'Small service', h: 15,
     tag: 'Chicago L performance, line by line',
     blurb: 'A real-time dashboard for the Chicago Transit Authority L: on-time percentage, fleet makeup and ridership for every line. Without a CTA API key it runs in a mock mode, so the whole interface works on generated data.',
     lang: 'Vue 3 · TypeScript · Hono · Express', surfaces: 'Web dashboard · REST API', design: 'Dark cards, one colour per line',

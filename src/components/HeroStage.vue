@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SysScreen from './SysScreen.vue'
+import SystemLinks from './SystemLinks.vue'
 import type { Projected } from '../composables/useStage'
 import type { Feature, Screen } from '../data/types'
 
@@ -54,6 +55,7 @@ function pip(e: Event, i: number) { e.stopPropagation(); emit('go', i) }
     </div>
     <div class="nameRow">
       <div class="bigName" :style="{ fontSize: hero.nameSize }">{{ hero.name }}</div>
+      <SystemLinks :name="hero.name" :slug="hero.slug" :repo="hero.repo" :site="hero.site" variant="hero" />
     </div>
   </div>
 </template>
@@ -81,7 +83,9 @@ function pip(e: Event, i: number) { e.stopPropagation(); emit('go', i) }
 .dots { display: flex; gap: 6px; }
 .pp { padding: 5px 10px; border-radius: 3px; border: 1.5px solid #141311; background: transparent; color: #141311; font: 600 12px 'Geist'; cursor: pointer; }
 .dots button { height: 6px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: width .3s, background .3s; }
-.nameRow { position: relative; z-index: 2; flex: none; height: min(226px, 15.7vw); display: flex; align-items: flex-end; pointer-events: none; padding: 0 clamp(16px, 3.4vw, 48px) 8px; overflow: hidden; }
+.nameRow { position: relative; z-index: 2; flex: none; min-height: min(226px, 15.7vw); display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 10px 20px;
+  /* Stop short of the wedge's bottom corner (~58% of the width; this is the border box, so the content ends a little short) so a long name wraps its links underneath rather than running them onto the dark screen. */
+  max-width: 60%; pointer-events: none; padding: 0 clamp(16px, 3.4vw, 48px) 8px; overflow: hidden; }
 .bigName { font-family: 'Bricolage Grotesque'; font-weight: 800; line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
 
 @media (max-width: 900px) {
@@ -93,7 +97,7 @@ function pip(e: Event, i: number) { e.stopPropagation(); emit('go', i) }
   .soon { padding-left: 0; }
   .explore { right: 12px; top: 12px; }
   .grow { min-height: 24px; }
-  .nameRow { height: auto; padding-top: 16px; }
+  .nameRow { min-height: 0; padding-top: 16px; max-width: none; }
   .bigName { font-size: clamp(44px, 14vw, 96px) !important; }
 }
 @media (prefers-reduced-motion: reduce) {
