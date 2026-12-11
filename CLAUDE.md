@@ -21,7 +21,7 @@ login.
 - `src/data/pending-assets.ts` — paths `systems.ts` references that are not
   on disk yet. The guard test fails on any missing path not listed here.
   Shrinks to empty as slices land.
-- `src/site.ts` — owner, role, and the optional URLs (about, résumé, SSO).
+- `src/site.ts` — owner, role, the GitHub and LinkedIn links, and the optional URLs (about, résumé, SSO).
   A nav item with a `null` URL is not rendered.
 - `src/composables/useStage.ts` — all page state: selection, slide, open /
   arch, theme, filter, rotation, keyboard, touch, hash.
