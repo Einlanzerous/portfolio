@@ -15,6 +15,8 @@ export function readRoute(): Route {
   const path = location.pathname.replace(/\/+$/, '')
   const rest = onDispatchesHost ? path : path === PREFIX || path.startsWith(PREFIX + '/') ? path.slice(PREFIX.length) : null
   // No posts in this build means no section: its URLs show the Work page.
+  // From a deeper path the Work page's relative asset paths would miss, so go to it properly.
+  if (rest !== null && !posts.length && location.pathname !== '/') location.replace(workHref())
   if (rest === null || !posts.length) return { view: 'work' }
   const post = postBySlug(rest.replace(/^\//, ''))
   return post ? { view: 'post', post } : { view: 'index' }

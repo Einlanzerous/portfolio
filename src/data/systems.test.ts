@@ -4,10 +4,7 @@ import { resolve } from 'node:path'
 import { systems, CATS, slugOf } from './systems'
 import { pendingAssets } from './pending-assets'
 import { markSlugs } from './marks'
-
-// GitHub repos confirmed public (`gh repo view Einlanzerous/<name> --json visibility`, FOLIO-52).
-// Add a name here only after checking; switchyard, satlink, genzo, plimsoll and project-eidolon are private.
-const PUBLIC_REPOS = new Set(['drydock', 'signet', 'construct-server', 'argosy', 'placard', 'lyceum', 'catenary', 'chronicle', 'cta-watch'])
+import { PUBLIC_REPOS } from './public-repos'
 
 const PUBLIC = resolve(import.meta.dirname, '../../public')
 
