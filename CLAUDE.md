@@ -36,8 +36,9 @@ login.
   `dist/`. Publishing is that one field and a release.
 - `src/route.ts` — which view this page load is: Work, the Dispatches index,
   or a post. Posts live at `/dispatches/<slug>`, and at `/<slug>` on a
-  `dispatches.` hostname (`site.dispatchesOrigin`, null until the Cloudflare
-  custom domain exists). Views are joined by plain links, not a router.
+  `dispatches.` hostname (`site.dispatchesOrigin`, which must match the
+  second route in `wrangler.toml`; only the live portfolio hostname links
+  across to it, so a dev server keeps its own drafts). Views are joined by plain links, not a router.
 - `src/composables/useStage.ts` — all page state: selection, slide, open /
   arch, theme, filter, rotation, keyboard, touch, hash.
 - `src/components/` — `AppHeader`, `HeroStage`, `Dossier`, `SystemsRail`,

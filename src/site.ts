@@ -7,11 +7,12 @@ export const site = {
   /** Where the Work page lives; the Dispatches host links back to it. */
   portfolioOrigin: 'https://portfolio.zerogravity.industries',
   /**
-   * The posts' own hostname. Null until the Cloudflare custom domain exists:
-   * posts are then served at /dispatches/<slug> on whatever host this is.
-   * Set, the Work page links across to it and posts live at <origin>/<slug>.
+   * The posts' own hostname: posts live at <origin>/<slug>, and the Work page
+   * on the portfolio hostname links across to it. Everywhere else (localhost,
+   * workers.dev) the same bundle serves posts at /dispatches/<slug>.
+   * Must match the route in wrangler.toml. Null turns the hostname off.
    */
-  dispatchesOrigin: null as string | null,
+  dispatchesOrigin: 'https://dispatches.zerogravity.industries' as string | null,
   aboutUrl: null as string | null,
   resumeUrl: null as string | null,
   ssoUrl: null as string | null,
