@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.0](https://github.com/Einlanzerous/portfolio/compare/portfolio-v0.8.1...portfolio-v0.9.0) (2026-12-12)
+
+
+### Features
+
+* **web:** a public view count on posts, from our own counter (FOLIO-51) ([#62](https://github.com/Einlanzerous/portfolio/issues/62)) ([05edc9d](https://github.com/Einlanzerous/portfolio/commit/05edc9d28e719cdd79bba530ac08f82f81e6e05e))
+* **web:** Dispatches, a post index and reader, with the first post as a draft (FOLIO-45) ([#61](https://github.com/Einlanzerous/portfolio/issues/61)) ([7565c49](https://github.com/Einlanzerous/portfolio/commit/7565c49eba3b0622fc9b2bb05a5ff6b239d68c92))
+* **web:** new title, GitHub and LinkedIn links, icon theme button (FOLIO-58) ([#58](https://github.com/Einlanzerous/portfolio/issues/58)) ([0f12a99](https://github.com/Einlanzerous/portfolio/commit/0f12a997ccfe60ccc739b01db8e37e0e87c09538))
+* **web:** public site and GitHub links on each system (FOLIO-52) ([#59](https://github.com/Einlanzerous/portfolio/issues/59)) ([680d32f](https://github.com/Einlanzerous/portfolio/commit/680d32f8aefbdeb70193e416cd9fe69f93bd9497))
+
 ## [0.8.1](https://github.com/Einlanzerous/portfolio/compare/portfolio-v0.8.0...portfolio-v0.8.1) (2026-12-08)
 
 
