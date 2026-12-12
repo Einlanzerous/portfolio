@@ -83,12 +83,12 @@ function pip(e: Event, i: number) { e.stopPropagation(); emit('go', i) }
 .dots { display: flex; gap: 6px; }
 .pp { padding: 5px 10px; border-radius: 3px; border: 1.5px solid #141311; background: transparent; color: #141311; font: 600 12px 'Geist'; cursor: pointer; }
 .dots button { height: 6px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: width .3s, background .3s; }
-.nameRow { position: relative; z-index: 2; flex: none; min-height: min(226px, 15.7vw); display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 10px 20px;
+.nameRow { position: relative; z-index: 2; flex: none; min-height: min(226px, 15.7vw); display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-end; gap: 10px 20px;
   /* Stop short of the wedge's bottom corner (~58% of the width; this is the border box, so the content ends a little short) so a long name wraps its links underneath rather than running them onto the dark screen. */
   max-width: 60%; pointer-events: none; padding: 0 clamp(16px, 3.4vw, 48px) 8px; overflow: hidden;
-  container-type: inline-size; --s: clamp(40px, 4.4vw, 64px);
-  /* Room the links take: each icon plus its 14px gap, and the 20px before them. */
-  --links: calc(var(--n) * (var(--s) + 14px) + min(var(--n), 1) * 20px); }
+  container-type: inline-size; --s: clamp(20px, 2.2vw, 32px);
+  /* Room the links take: each icon plus its 10px gap, and the 20px before them. */
+  --links: calc(var(--n) * (var(--s) + 10px) + min(var(--n), 1) * 20px); }
 /* The name shrinks to leave room for its links on one row; 0.5em per character is a little over this face's
    average advance at this weight and tracking. Wrapping only happens below the 36px floor. */
 .bigName { font-family: 'Bricolage Grotesque'; font-weight: 800; line-height: 1; letter-spacing: -.05em; white-space: nowrap; font-size: min(var(--cap), max(36px, calc((100cqi - var(--links)) / (var(--chars) * 0.5)))); }

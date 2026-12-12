@@ -32,10 +32,13 @@ const mark = computed(() => {
 </template>
 
 <style scoped>
-.links { --s: 40px; display: flex; align-items: center; gap: 14px; }
-.links.on-hero { --s: clamp(40px, 4.4vw, 64px); pointer-events: auto; padding-bottom: 6px; color: #141311; }
-.links.on-dossier { color: var(--fg); }
-a { flex: none; display: flex; align-items: center; justify-content: center; height: var(--s); min-width: var(--s); color: inherit; }
+/* Half the first-cut size (FOLIO-52 owner nit). The box is the glyph, so its bottom edge sits on the name's
+   baseline (the row aligns on baselines); the 24px hit target (WCAG 2.5.8) is an ::after, not padding. */
+.links { display: flex; align-items: baseline; gap: 10px; }
+.links.on-hero { pointer-events: auto; color: #141311; }
+.links.on-dossier { --s: 20px; color: var(--fg); }
+a { position: relative; flex: none; display: flex; align-items: baseline; height: var(--s); min-width: var(--s); color: inherit; }
+a::after { content: ''; position: absolute; inset: -4px; }
 a svg { width: var(--s); height: var(--s); }
 a img { display: block; height: var(--s); width: auto; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }

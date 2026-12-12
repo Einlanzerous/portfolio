@@ -120,8 +120,8 @@ function zoom(op: 'zoomIn' | 'zoomOut' | 'reset') {
 .sq { width: 10px; height: 10px; }
 /* The name shrinks to share the column with its links; 0.58em per character is a little over this face's average
    glyph advance at this weight and tracking. It wraps at a space only below the 30px floor. */
-.nameRow { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.name { font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; font-size: min(clamp(44px, 4.6vw, 66px), max(30px, calc((100cqi - var(--n) * 54px) / (var(--chars) * 0.58)))); letter-spacing: -.04em; }
+.nameRow { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; }
+.name { font: 800 clamp(44px, 4.6vw, 66px)/.95 'Bricolage Grotesque'; font-size: min(clamp(44px, 4.6vw, 66px), max(30px, calc((100cqi - var(--n) * 30px - min(var(--n), 1) * 4px) / (var(--chars) * 0.58)))); letter-spacing: -.04em; }
 .tag { margin-top: 12px; font: 600 19px/1.3 'Bricolage Grotesque'; }
 .blurb { margin-top: 10px; font: 400 15px/1.55 'Geist'; color: var(--mut); text-wrap: pretty; }
 .seg { margin-top: 20px; display: flex; gap: 3px; padding: 3px; border-radius: 4px; background: var(--chip); }
