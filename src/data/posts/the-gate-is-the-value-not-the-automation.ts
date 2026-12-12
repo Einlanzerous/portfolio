@@ -103,7 +103,7 @@ const post: Post = {
     { type: 'bars', title: 'Lines in the agent instruction file', series: ['Switchyard’s CLAUDE.md, by date'], labels: ['10 May', '3 Aug', '20 Aug', 'Late Sep', '2 Nov', '14 Nov'], values: [[10], [103], [169], [400], [464], [178]], caption: 'It grew by incident, then was cut by 60% in one pass.' },
 
     { type: 'h', kicker: 'Seven', text: 'What my own transcripts say' },
-    { type: 'p', text: 'Claude Code deletes its transcripts after 30 days. Those transcripts are the only record of how I delegate work: git shows what shipped, the tracker shows what was planned, and neither shows the conversation. So in July I built [Amber](https://github.com/Einlanzerous/amber), a small service that copies transcripts into an append-only archive with credentials redacted before anything is written. It holds 1.8 million records, and 83% of the sessions in it no longer exist anywhere else.' },
+    { type: 'p', text: 'Claude Code deletes its transcripts after 30 days. Those transcripts are the only record of how I delegate work: git shows what shipped, the tracker shows what was planned, and neither shows the conversation. So in July I built Amber, a small service that copies transcripts into an append-only archive with credentials redacted before anything is written. It holds 1.8 million records, and 83% of the sessions in it no longer exist anywhere else.' },
     { type: 'p', text: 'That archive is how I know the following about my own year, from June 22 to December 5 on my home server. Nearly all my coding runs there, since I SSH in from my laptop and desktop:' },
     { type: 'list', items: [
       'I typed 5,817 prompts across 47 repositories, on 164 of 167 days. Their median length was 93 characters.',

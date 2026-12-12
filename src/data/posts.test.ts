@@ -7,13 +7,19 @@ import { slugIn, statusIn, stripDraft } from './draft-posts'
 import type { Post } from './post-types'
 import { publishedSlugs, render } from '../../scripts/emit-published-slugs'
 import { systems } from './systems'
+import type { Post } from './post-types'
+import { PUBLIC_REPOS } from './public-repos'
 
 const DIR = resolve(import.meta.dirname, 'posts')
 const files = readdirSync(DIR).filter(f => f.endsWith('.ts'))
 
 describe('posts', () => {
-  it('every post file states its status as a literal the build can read', () => {
-    for (const f of files) expect(statusIn(readFileSync(resolve(DIR, f), 'utf8')), f).not.toBeNull()
+  it('every post file states its status as a literal the build can read, and it is the post\'s real status', async () => {
+    for (const f of files) {
+      // The build reads the file as text; the page reads the object. They must agree, or a draft could ship.
+      const mod = (await import(`./posts/${f}`)) as { default: Post }
+      expect(statusIn(readFileSync(resolve(DIR, f), 'utf8')), f).toBe(mod.default.status)
+    }
     expect(posts.length).toBe(files.length)
   })
 
@@ -91,6 +97,12 @@ describe('posts', () => {
         if (b.type === 'cards') for (const c of b.items) if (c.system) expect(names, c.name).toContain(c.system)
       }
     }
+  })
+
+  it('a post links only to repositories that are public', () => {
+    for (const p of posts)
+      for (const m of JSON.stringify(p).matchAll(/https:\/\/github\.com\/Einlanzerous\/([\w.-]+)/g))
+        expect(PUBLIC_REPOS.has(m[1]!), `${p.title}: ${m[1]} is not on the public allow-list`).toBe(true)
   })
 
   it('no note-to-self reaches a published post', () => {
