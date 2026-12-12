@@ -18,6 +18,11 @@ login.
 - `src/data/systems.ts` — **the one source of content.** Typed port of the
   design's `P` array; order = rail order; `h` is the OKLCH hue. The
   `portfolio-slice` skill edits it; nothing else should.
+  Optional `repo` (public GitHub repo only; the guard test keeps an
+  allow-list) and `site` (a public site that answers without sign-in; never an
+  app behind SSO, that is FOLIO-24) render as links beside the name.
+- `src/data/marks.ts` — slugs with a flat mark in `public/marks/`
+  (`<slug>-{black,white}.svg`), used for the `site` link; others get a globe.
 - `src/data/pending-assets.ts` — paths `systems.ts` references that are not
   on disk yet. The guard test fails on any missing path not listed here.
   Shrinks to empty as slices land.

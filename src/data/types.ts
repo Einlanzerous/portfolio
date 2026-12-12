@@ -44,6 +44,10 @@ export interface System {
   arch?: string
   /** Fallback screen when a feature has none. */
   img?: string
+  /** Public GitHub repository, `https://github.com/Einlanzerous/<slug>`. Only for a repo that is public (the guard test keeps the allow-list). */
+  repo?: string
+  /** Public site that answers without a sign-in. Not an app behind SSO (FOLIO-24). */
+  site?: string
   /** In development: tile shows "In dev", no dossier unless it also has features. */
   pending?: boolean
   features?: Feature[]

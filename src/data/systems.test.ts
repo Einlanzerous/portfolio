@@ -3,6 +3,11 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { systems, CATS, slugOf } from './systems'
 import { pendingAssets } from './pending-assets'
+import { markSlugs } from './marks'
+
+// GitHub repos confirmed public (`gh repo view Einlanzerous/<name> --json visibility`, FOLIO-52).
+// Add a name here only after checking; switchyard, satlink, genzo, plimsoll and project-eidolon are private.
+const PUBLIC_REPOS = new Set(['drydock', 'signet', 'construct-server', 'argosy', 'placard', 'lyceum', 'catenary', 'chronicle', 'cta-watch'])
 
 const PUBLIC = resolve(import.meta.dirname, '../../public')
 
@@ -52,5 +57,22 @@ describe('systems.ts', () => {
 
   it('names fit the hero: ≤ 18 characters', () => {
     for (const s of systems) expect(s.name.length, s.name).toBeLessThanOrEqual(18)
+  })
+
+  it('repo links are https://github.com/Einlanzerous/<repo> for an allow-listed public repo', () => {
+    for (const s of systems.filter(s => s.repo)) {
+      const m = /^https:\/\/github\.com\/Einlanzerous\/([a-z0-9-]+)$/.exec(s.repo!)
+      expect(m, `${s.name}: ${s.repo}`).not.toBeNull()
+      expect(PUBLIC_REPOS.has(m![1]!), `${s.name}: ${m![1]} is not on the public allow-list`).toBe(true)
+    }
+  })
+
+  it('site links are https URLs', () => {
+    for (const s of systems.filter(s => s.site)) expect(s.site, s.name).toMatch(/^https:\/\/[^/\s]+\/?$/)
+  })
+
+  it('every mark a system would use exists in both colours', () => {
+    for (const slug of markSlugs)
+      for (const tone of ['black', 'white']) expect(existsSync(resolve(PUBLIC, 'marks', `${slug}-${tone}.svg`)), `${slug}-${tone}`).toBe(true)
   })
 })
