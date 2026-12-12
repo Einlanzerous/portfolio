@@ -16,13 +16,15 @@ export function readRoute(): Route {
   const rest = onDispatchesHost ? path : path === PREFIX || path.startsWith(PREFIX + '/') ? path.slice(PREFIX.length) : null
   // No posts in this build means no section: its URLs show the Work page.
   // From a deeper path the Work page's relative asset paths would miss, so go to it properly.
-  if (rest !== null && !posts.length && location.pathname !== '/') location.replace(workHref())
+  if (rest !== null && !posts.length && (onDispatchesHost || location.pathname !== '/')) location.replace(workHref())
   if (rest === null || !posts.length) return { view: 'work' }
   const post = postBySlug(rest.replace(/^\//, ''))
   return post ? { view: 'post', post } : { view: 'index' }
 }
 
 export const workHref = (hash = '') => (onDispatchesHost ? site.portfolioOrigin : '') + '/' + hash
-const base = onDispatchesHost ? '' : (site.dispatchesOrigin ?? PREFIX)
+// Only the live portfolio hostname links across to the posts' hostname; a
+// dev server or a workers.dev preview keeps its own posts, drafts included.
+const base = onDispatchesHost ? '' : location.origin === site.portfolioOrigin && site.dispatchesOrigin ? site.dispatchesOrigin : PREFIX
 export const indexHref = () => base || '/'
 export const postHref = (p: Post) => `${base}/${slugOfPost(p)}`
