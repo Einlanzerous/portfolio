@@ -7,7 +7,6 @@ import { slugIn, statusIn, stripDraft } from './draft-posts'
 import type { Post } from './post-types'
 import { publishedSlugs, render } from '../../scripts/emit-published-slugs'
 import { systems } from './systems'
-import type { Post } from './post-types'
 import { PUBLIC_REPOS } from './public-repos'
 
 const DIR = resolve(import.meta.dirname, 'posts')
