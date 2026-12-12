@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { readdirSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import { posts, slugify, slugOfPost } from './posts'
-import { statusIn, stripDraft } from './draft-posts'
-import { systems } from './systems'
+import { slugIn, statusIn, stripDraft } from './draft-posts'
 import type { Post } from './post-types'
+import { publishedSlugs, render } from '../../scripts/emit-published-slugs'
+import { systems } from './systems'
 import { PUBLIC_REPOS } from './public-repos'
 
 const DIR = resolve(import.meta.dirname, 'posts')
@@ -39,6 +41,38 @@ describe('posts', () => {
     for (const p of posts) {
       expect(slugOfPost(p), p.title).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
       expect(p.date, p.title).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
+  // The Worker counts views against a list read from the post files as text
+  // (scripts/emit-published-slugs.ts), so the slug has to be there as a literal
+  // and has to be the one the page links to.
+  it('every post states its slug as a literal, and it is the slug the page uses', async () => {
+    for (const f of files) {
+      const literal = slugIn(readFileSync(resolve(DIR, f), 'utf8'))
+      expect(literal, f).not.toBeNull()
+      const mod = (await import(`./posts/${f}`)) as { default: Post }
+      expect(literal, f).toBe(slugOfPost(mod.default))
+      // On the dispatches hostname a post is /<slug>: these two paths are taken.
+      expect(['api', 'healthz'], f).not.toContain(literal)
+    }
+  })
+
+  it('the Worker is told about published posts only', () => {
+    const real = files.filter(f => statusIn(readFileSync(resolve(DIR, f), 'utf8')) === 'published')
+    expect(publishedSlugs()).toEqual(real.map(f => slugIn(readFileSync(resolve(DIR, f), 'utf8'))))
+
+    const dir = mkdtempSync(join(tmpdir(), 'posts-'))
+    try {
+      writeFileSync(join(dir, 'a.ts'), "export default {\n  slug: 'out-now',\n  status: 'published',\n}\n")
+      writeFileSync(join(dir, 'b.ts'), "export default {\n  slug: 'not-yet',\n  status: 'draft',\n}\n")
+      writeFileSync(join(dir, 'c.ts'), "export default {\n  slug: 'unreadable',\n  status: LIVE ? 'published' : 'draft',\n}\n")
+      expect(publishedSlugs(dir)).toEqual(['out-now'])
+      expect(render(publishedSlugs(dir))).not.toMatch(/not-yet|unreadable/)
+      writeFileSync(join(dir, 'd.ts'), "export default {\n  title: 'No slug',\n  status: 'published',\n}\n")
+      expect(() => publishedSlugs(dir)).toThrow(/d\.ts/)
+    } finally {
+      rmSync(dir, { recursive: true })
     }
   })
 

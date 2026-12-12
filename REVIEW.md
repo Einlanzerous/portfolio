@@ -8,7 +8,7 @@ judgement. `CLAUDE.md` states the five invariants — read it first.
 
 | job | proves |
 |---|---|
-| `verify` | `vue-tsc` under `strict`, the data-file guard test, and a production build |
+| `verify` | `vue-tsc` and `tsc` under `strict`, the data-file guard tests, the Worker's tests in workerd, and a production build |
 | `lint` | actionlint over every workflow file |
 
 Not proven by CI: that a screen is safe to publish, that the page still
@@ -29,9 +29,11 @@ reading, below.
    growing one needs a reason in the PR.
 3. **Dead links** (invariant 3). A nav item, pill or button that points at
    `#` or nothing. 🟡 unless it shipped to the public site, then 🔴.
-4. **Version** (invariant 4). Anything that derives `__APP_VERSION__` from
-   `package.json`, or a Dockerfile / `/healthz` appearing — this is a static
-   bundle and must stay declared as one.
+4. **Version and the Worker** (invariant 4). Anything that derives
+   `__APP_VERSION__` from `package.json`, a Dockerfile or `/healthz`
+   appearing, a Worker route outside `/api/`, or `run_worker_first` widened
+   beyond `/api/*`. In `worker/`: anything about a visitor (IP, user agent)
+   written to Durable Object storage or logged is 🔴.
 5. **Archify** (invariant 5). A render committed with `sources[]` still in
    it, or a change to `scripts/render-archify.ts` that stops stripping
    evidence, or an IR authored *here* rather than in the owning repo.

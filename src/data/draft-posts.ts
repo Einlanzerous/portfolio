@@ -5,9 +5,15 @@
 // posts.test.ts fails a post that hides it.
 const POST = /\/src\/data\/posts\/[^/]+\.ts$/
 const STATUS = /^\s*status:\s*'(draft|published)',?\s*$/m
+const SLUG = /^\s*slug:\s*'([a-z0-9-]+)',?\s*$/m
 
 export function statusIn(code: string): 'draft' | 'published' | null {
   return (STATUS.exec(code)?.[1] as 'draft' | 'published' | undefined) ?? null
+}
+
+/** A post file's slug, read the same way: the Worker's list of countable posts is built from it (FOLIO-51). */
+export function slugIn(code: string): string | null {
+  return SLUG.exec(code)?.[1] ?? null
 }
 
 /** The replacement source for a post module in a production build, or null to leave it alone. */

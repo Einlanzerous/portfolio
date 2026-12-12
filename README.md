@@ -9,7 +9,8 @@ screens that prove them, and the architecture map.
 ## Stack
 
 Vue 3 + Vite + TypeScript (strict), Bun. A static bundle served by
-Cloudflare Workers static assets. No backend, no analytics.
+Cloudflare Workers static assets, plus one Worker under `/api/` that counts
+how often each post is opened (a number per post, nothing about the reader).
 
 ```sh
 bun install

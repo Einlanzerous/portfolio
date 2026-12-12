@@ -4,7 +4,7 @@ Ashley Dodson's public systems portfolio for Zero Gravity Industries. One
 page: a hero that rotates through the selected system's feature screens, a
 dossier per system (features, Archify architecture map, language / surfaces /
 design), and a rail of every system. Static Vue 3 bundle on Cloudflare
-Workers. No backend.
+Workers, plus one small Worker that counts post views (`/api/*` only).
 
 Tracked in Switchyard under **FOLIO**. Design of record is the Claude Design
 project `07b64762-9ffa-481c-9ffe-1a47da51d9e5` (`Portfolio.dc.html`, with
@@ -39,6 +39,16 @@ login.
   `dispatches.` hostname (`site.dispatchesOrigin`, which must match the
   second route in `wrangler.toml`; only the live portfolio hostname links
   across to it, so a dev server keeps its own drafts). Views are joined by plain links, not a router.
+- `worker/` — **the only code that runs on the server**: `index.ts` answers
+  `/api/*` (`POST /api/views/<slug>`, `GET /api/views`) and nothing else;
+  `view-counter.ts` is the SQLite-backed Durable Object holding one integer
+  per post. `wrangler.toml`'s `run_worker_first = ["/api/*"]` keeps every
+  page, screen and asset off it. `published-slugs.generated.ts` is written by
+  `scripts/emit-published-slugs.ts` (`bun run slugs`, run by build, typecheck
+  and both test scripts) from the post files' `status` and `slug` literals; it
+  is gitignored and never goes to `dist/`.
+- `src/views.ts`, `src/composables/usePostViews.ts` — reading and drawing the
+  count. `site.viewsThreshold` is the number below which nothing is drawn.
 - `src/composables/useStage.ts` — all page state: selection, slide, open /
   arch, theme, filter, rotation, keyboard, touch, hash.
 - `src/components/` — `AppHeader`, `HeroStage`, `Dossier`, `SystemsRail`,
@@ -86,11 +96,15 @@ rotation has a visible pause/play button (WCAG 2.2.2).
    the stage — there is deliberately no "open the full design" link; the
    pages are how the screens are drawn, not something the site advertises.
    (`Open full map ↗` on the Archify tab stays: the map is the content.)
-4. **Static bundle, no HTTP surface** (PRINCIPLES §4). There is no
-   `/healthz` and this service is not registered in Switchyard's delivery
-   ledger. The footer shows `__APP_VERSION__`: bare semver on a release
-   build (release.yml passes release-please's version to deploy.yml),
-   `dev` everywhere else — never read from `package.json`.
+4. **Static assets plus one Worker for `/api/*`, and nothing else**
+   (PRINCIPLES §4; ruled on the FOLIO-51 plan, 2026-12-11). The Worker is the
+   bundle's companion, not a service: there is no `/healthz`, it is not
+   registered in Switchyard's delivery ledger, and it reports no version.
+   Workers Logs and the Cloudflare dashboard are its only liveness signal.
+   Do not add a route outside `/api/`, widen `run_worker_first`, or give it a
+   second job without a new ruling. The footer shows `__APP_VERSION__`: bare
+   semver on a release build (release.yml passes release-please's version to
+   deploy.yml), `dev` everywhere else — never read from `package.json`.
 5. **Archify renders are committed snapshots with evidence stripped.** The
    source of truth is the owning repo's `docs/architecture.archify.json` —
    the same file the estate wiki renders (SERV-159). The portfolio's copy
@@ -144,12 +158,34 @@ The dossier's **Archify HLA** tab frames `public/systems/<slug>/archify.html`.
   look at every image and every frame of a recording first.
 - A post's prose is the owner's. Do not rewrite it while porting; note what
   was left out and why in the PR.
-- No view count is drawn yet: where the number comes from is FOLIO-51.
+- **View count (FOLIO-51).** Our own counter, not Cloudflare Web Analytics:
+  the reader POSTs once per tab (a `sessionStorage` flag holding the slug);
+  the index and the post read `GET /api/views` once and draw `1,284 views`
+  only for a good answer at or above `site.viewsThreshold`. Anything else
+  (error, the page served as a 200, timeout, `bun run dev`) draws nothing:
+  never `0`, never an error. The Worker counts only the site's own hostnames,
+  drops bot user agents and requests without `Sec-Fetch-Site: same-origin`,
+  and allows one count per source per post per ten minutes, twenty per source
+  per hour. Those are hygiene: a determined person can still move the number,
+  and the page never claims unique readers. No cookie; storage is slug and
+  integer; the per-source memory is a salted hash held in the Durable Object's
+  memory only. `VIEW_COUNT_ENABLED = "false"` in `wrangler.toml` turns it off.
+- **A post's `slug:` is a required literal** and may not be `api` or
+  `healthz`: the Worker's list is read from the file as text, and on the
+  dispatches hostname a post lives at `/<slug>`. Counts are keyed by slug, so
+  renaming a published post's slug starts its count again.
 
 ## Testing
 
 `bun run test` runs the data-file guards (`src/data/systems.test.ts`,
-`src/data/posts.test.ts`). There
-is no browser test; the verify checklist in the slice skill is the manual
+`src/data/posts.test.ts`), the count's display rules (`src/views.test.ts`)
+and `worker/routing.test.ts`, which starts wrangler's dev server on the real
+`wrangler.toml` and fails if a page is served through the Worker.
+`bun run test:worker` runs `worker/test/` inside workerd
+(`@cloudflare/vitest-plugin`) with a fixture slug list: routes, filters, the
+per-source limit, what is stored. The edge cache on `GET /api/views` (five
+minutes) only exists on a custom domain, so it is checked by hand after a
+release: `curl -si https://portfolio.zerogravity.industries/api/views` twice.
+There is no browser test; the verify checklist in the slice skill is the manual
 pass: light and dark, every screen scales to its app shell, swipe and
 arrows step, long names stay clear of the hero wedge.

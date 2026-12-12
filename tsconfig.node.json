@@ -14,5 +14,5 @@
     "allowImportingTsExtensions": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["vite.config.ts", "vitest.config.ts", "scripts/**/*.ts", "src/**/*.test.ts", "src/data/**/*.ts", "src/site.ts"]
+  "include": ["vite.config.ts", "vitest.config.ts", "vitest.workers.config.ts", "scripts/**/*.ts", "worker/routing.test.ts", "src/**/*.test.ts", "src/data/**/*.ts", "src/site.ts", "src/views.ts"]
 }

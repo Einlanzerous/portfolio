@@ -13,6 +13,8 @@ export const site = {
    * Must match the route in wrangler.toml. Null turns the hostname off.
    */
   dispatchesOrigin: 'https://dispatches.zerogravity.industries' as string | null,
+  /** A post's view count is drawn once it reaches this; below it the meta line carries no number. */
+  viewsThreshold: 25,
   aboutUrl: null as string | null,
   resumeUrl: null as string | null,
   ssoUrl: null as string | null,
