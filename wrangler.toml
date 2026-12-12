@@ -11,7 +11,13 @@ compatibility_date = "2026-09-01"
 # deploy token is an Account API token made from Cloudflare's own
 # "Edit Cloudflare Workers" template, scoped to this account and to the
 # zerogravity.industries zone (FOLIO-8). No tunnel, no Access — public by design.
-routes = [{ pattern = "portfolio.zerogravity.industries", custom_domain = true }]
+# Dispatches (FOLIO-45) has its own hostname on the same bundle, attached the
+# same way; `dispatchesOrigin` in src/site.ts is the other half of it. Posts
+# also still answer under /dispatches on the portfolio hostname.
+routes = [
+  { pattern = "portfolio.zerogravity.industries", custom_domain = true },
+  { pattern = "dispatches.zerogravity.industries", custom_domain = true },
+]
 # Keep the workers.dev hostname too; naming a route turns it off by default.
 workers_dev = true
 

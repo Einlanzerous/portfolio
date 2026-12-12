@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 1020 440" width="1020" height="440">
+<style>.l{font:600 19px ui-monospace,monospace}.c{font:500 15.5px system-ui,sans-serif;fill:#a3a4aa}.m{font:800 30px system-ui,sans-serif}@media (prefers-reduced-motion:reduce){.motion{display:none}}</style>
+<rect x="-20" y="-10" width="1020" height="440" fill="#16171b"/>
+<path id="e" d="M10 210 H230 C310 210 330 70 410 70 H970" stroke="#63b58c" stroke-width="5" fill="none"/>
+<path id="d" d="M10 210 H970" stroke="#64a0d6" stroke-width="5" fill="none"/>
+<path id="f" d="M10 210 H230 C310 210 330 350 410 350 H970" stroke="#f0855f" stroke-width="5" fill="none"/>
+<path d="M10 210 H230" stroke="#eceded" stroke-width="5" fill="none"/>
+<circle cx="230" cy="210" r="11" fill="#16171b" stroke="#eceded" stroke-width="5"/>
+<text x="10" y="188" class="l" fill="#a3a4aa">ticket</text>
+<text x="430" y="48" class="l" fill="#63b58c">evidence</text><text x="430" y="100" class="c">Finish it and open the PR. I read the proof, not the diff.</text><text x="970" y="52" class="m" text-anchor="end" fill="#63b58c">6.9 h</text>
+<text x="430" y="188" class="l" fill="#64a0d6">decision</text><text x="430" y="240" class="c">Write the plan, then stop until it is approved.</text><text x="970" y="192" class="m" text-anchor="end" fill="#64a0d6">75 h</text>
+<text x="430" y="328" class="l" fill="#f0855f">full</text><text x="430" y="380" class="c">A person is in the loop for every line.</text><text x="970" y="332" class="m" text-anchor="end" fill="#f0855f">19 h</text>
+<g class="motion">
+<circle r="8" fill="#63b58c"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#e"/></animateMotion></circle>
+<circle r="8" fill="#63b58c"><animateMotion dur="4s" begin="1.6s" repeatCount="indefinite"><mpath href="#e"/></animateMotion></circle>
+<circle r="8" fill="#64a0d6"><animateMotion dur="7s" begin="0.8s" repeatCount="indefinite"><mpath href="#d"/></animateMotion></circle>
+<circle r="8" fill="#f0855f"><animateMotion dur="5.5s" begin="2.4s" repeatCount="indefinite"><mpath href="#f"/></animateMotion></circle>
+</g></svg>

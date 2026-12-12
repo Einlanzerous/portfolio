@@ -83,7 +83,10 @@ function parseHash(): { sel: number; open: boolean; slide: number } | null {
   return { sel, open, slide: open ? idx : 0 }
 }
 
-export function useStage(opts: { heroSeconds?: number; serviceSeconds?: number } = {}) {
+export function useStage(opts: { heroSeconds?: number; serviceSeconds?: number; active?: boolean } = {}) {
+  // Off the Work page (a post is being read) only the theme is live: no
+  // rotation, no arrow keys, and the hash is the post's section anchor, not ours.
+  const active = opts.active ?? true
   const heroSeconds = opts.heroSeconds ?? 6
   const serviceSeconds = opts.serviceSeconds ?? 6
 
@@ -223,6 +226,7 @@ export function useStage(opts: { heroSeconds?: number; serviceSeconds?: number }
     s.rotPaused = rm.matches
     rm.addEventListener('change', onRm)
     mq.addEventListener('change', onMq)
+    if (!active) return
     window.addEventListener('keydown', onKey)
     window.addEventListener('hashchange', onHash)
     onHash()
@@ -244,7 +248,7 @@ export function useStage(opts: { heroSeconds?: number; serviceSeconds?: number }
   })
 
   watch(() => s.theme, writeTheme)
-  watch(() => [s.sel, s.open, slide.value], writeHash)
+  if (active) watch(() => [s.sel, s.open, slide.value], writeHash)
 
   const tiles = computed(() => projected.filter(p => s.filter === 'All' || p.group === s.filter))
   const filters = computed(() => CATS.map(c => ({
